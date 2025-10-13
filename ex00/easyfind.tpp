@@ -22,7 +22,9 @@ const int& easyfind(const T& scope, const int target)
       return scope[i];
   }
 
-  throw std::runtime_error("Cannot find element: " + target);
+  std::stringstream ss;
+  ss << target;
+  throw std::runtime_error(std::string("Cannot find element: ") + ss.str());
 }
 
 #endif

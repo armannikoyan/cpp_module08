@@ -14,6 +14,8 @@
 # define EASYFIND_HPP
 
 # include <stdexcept>
+# include <string>
+# include <sstream>
 
 template <typename T>
 const int& easyfind(const T& scope, const int target);
