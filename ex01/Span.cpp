@@ -6,7 +6,7 @@
 /*   By: anikoyan <anikoyan@student.42yerevan.am>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/06 14:58:37 by anikoyan          #+#    #+#             */
-/*   Updated: 2025/10/09 18:20:20 by anikoyan         ###   ########.fr       */
+/*   Updated: 2025/10/13 13:16:26 by anikoyan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,24 +103,29 @@ int Span::_max() const
 	return max;
 }
 
-int Span::shortestSpan() const
+int Span::shortestSpan()
 {
-	if (_size == 1)
+	if (_size <= 1)
 		throw std::runtime_error("No enough items in the span.\n");
 
-	const int max = _max();
-	int second_biggiest = INT_MIN;
+	std::vector<int> tmp;
+	tmp.reserve(_size);
 
-	for (uint i = 0; i < _size; ++i)
+	for (size_t i = 0; i < _size; ++i)
+		tmp.push_back(_array[i]);
+
+	std::sort(tmp.begin(), tmp.end());
+	int min = tmp[1] - tmp[0];
+	for (unsigned int i = 1; i < tmp.size(); i++)
 	{
-		if (_array[i] > second_biggiest && _array[i] != max) 
-			second_biggiest = _array[i];
+		if (tmp[i] - tmp[i - 1] < min)
+			min = tmp[i] - tmp[i - 1];
 	}
 
-	return abs(max - second_biggiest);
+	return (min);
 }
 
-int Span::longestSpan() const
+int Span::longestSpan()
 {
 	if (_size == 1)
 		throw std::runtime_error("No enough items in the span.\n");

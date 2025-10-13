@@ -6,7 +6,7 @@
 /*   By: anikoyan <anikoyan@student.42yerevan.am>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 15:16:31 by anikoyan          #+#    #+#             */
-/*   Updated: 2025/10/09 18:23:23 by anikoyan         ###   ########.fr       */
+/*   Updated: 2025/10/13 12:48:29 by anikoyan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -125,6 +125,22 @@ int main()
 		std::cerr << "Error: " << e.what() << std::endl;
 	}
 
+	printTest("Subject tests");
+	try
+	{
+		Span sp = Span(5);
+
+		sp.addNumber(6);
+		sp.addNumber(3);
+		sp.addNumber(17);
+		sp.addNumber(9);
+		sp.addNumber(11);
+
+		std::cout << sp.shortestSpan() << std::endl;
+		std::cout << sp.longestSpan() << std::endl;
+	} catch (...) {
+		std::cerr << "Error: Unexpected exception" << std::endl;
+	}
+
 	return 0;
 }
-
